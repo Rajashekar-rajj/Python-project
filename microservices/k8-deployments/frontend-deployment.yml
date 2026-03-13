@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: frontend
+spec: 
+  replicas: 2
+  selector: 
+    matchLabel: 
+      app: frontend
+  template:
+    metadata:
+      labels:
+    app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: mrajashekar/python-project/frontend:v1
+        ports:
+          containerPort: 5001

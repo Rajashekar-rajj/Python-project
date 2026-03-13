@@ -1,0 +1,21 @@
+
+https://miro.medium.com/1%2AejSlEW8eQzP5ZOs6oUMCUA.png
+
+
+microservices-app/
+│
+├── frontend/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── auth-service/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+└── k8s/
+    ├── frontend-deployment.yaml
+    ├── frontend-service.yaml
+    ├── auth-deployment.yaml
+    ├── auth-service.yaml

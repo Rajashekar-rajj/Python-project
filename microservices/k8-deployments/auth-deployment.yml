@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: auth-service
+spec:
+  replicas: 2
+  selector:
+    mathcLabels:
+    app: auth
+  templates:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      containers:
+      - name: auth
+        image: mrajashekar/auth:v1
+        env:
+        - name: DB_HOST
+          value: "your-rds-endpoint"
+        - name: DB_NAME
+          value: "banking"
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: DB_USER
+        - name: DB_PASS
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: DB_PASS
+    
+
+
+  

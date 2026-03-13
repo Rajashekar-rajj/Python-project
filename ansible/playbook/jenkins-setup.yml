@@ -1,0 +1,53 @@
+---
+- name: Configuration Jenkins Server
+  hosts: jenkins
+  become: yes
+  tasks:
+    - name: Install Java
+      apt:
+        name: java-17-amazon-corretto
+        state: present
+    - name: Add Jenkins repo
+      get_url:
+        url: https://pkg.jenkins.io/redhat-stable/jenkins.repo
+        dest: /etc/yum.repos.d/jenkins.repo
+    - name: Import Jenkin keys
+      rpm_key:
+        state: present
+        key: https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+    - name: Install Jenkins
+      apt:
+        name: jenkins
+        atate: present
+    - name: Start jenkins
+      service:
+        name: jenkins
+        state: started
+        enabled: yes
+    - name: Inalling Docker
+      apt:
+        name: docker
+        state: present
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Add Jenkins to Docker group
+      user:
+        name: jenkins
+        groups: docker
+        append: yes
+
+    - name: Install AWS CLI
+      yum:
+        name: aws-cli
+        state: present
+
+    - name: Download kubectl
+      get_url:
+        url: https://amazon-eks.s3.us-west-2.amazonaws.com/1.29.0/2024-01-04/bin/linux/amd64/kubectl
+        dest: /usr/local/bin/kubectl
+        mode: '0755'
+
